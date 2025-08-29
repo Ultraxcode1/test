@@ -1,0 +1,159 @@
+<!-- Page transition overlay -->
+<div id="page-transition" class="fixed inset-0 bg-black opacity-0 pointer-events-none transition-opacity duration-700 z-[9999]"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Adianto Wibisono</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
+    <script src="tailwindcss.min.js"></script>
+    <style>
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Animation classes */
+        .animate-fade-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-scale {
+            opacity: 0;
+            animation: scaleIn 0.8s ease-out forwards;
+        }
+
+        .animate-slide-right {
+            opacity: 0;
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        /* Delay utilities */
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+        .delay-200 {
+            animation-delay: 200ms;
+        }
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+        .delay-400 {
+            animation-delay: 400ms;
+        }
+        .delay-500 {
+            animation-delay: 500ms;
+        }
+    </style>
+</head>
+<body class="bg-zinc-900 text-white font-sans min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-zinc-900/60 w-full h-20 flex items-center justify-between p-6 px-32 backdrop-blur fixed z-50">
+        <div>
+            <a href="Index.html" class="text-lime-400 font-bold text-2xl animate-slide-right">Adianto Wibisono</a>
+        </div>
+        <div class="space-x-12 text-lg">
+            <a href="portfolio.html" class="hover:text-lime-400 transition animate-fade-up delay-100">Portfolio</a>
+            <a href="aboutme.html" class="hover:text-lime-400 transition animate-fade-up delay-200">About me</a>
+            <a href="ECO WEB/eco.html" class="hover:text-lime-400 transition font-['Caveat'] text-2xl animate-fade-up delay-300" style="letter-spacing: 0.5px;">Bumi kita</a>
+        </div>
+    </nav>
+
+    <div>
+        <p class="pt-40 ml-[8rem] text-lime-500 font-bold text-4xl">
+            All bites Medan
+        </p>
+        <p class="ml-[8rem] text-zinc-500 w-[20rem] text-xl italic pt-2"><i>Branding/illustrator/photoshop/handrawn</i></p>
+    </div>
+    
+    <div class="pt-10 flex gap-20 p-[8rem] justify-between">
+
+        <div class="flex flex-col gap-10">
+        <div class="w-full h-[60rem]">
+            <img src="asset/all bites logo.png" alt="">
+        </div>
+
+        <div class="w-full h-[60rem]">
+            <img src="asset/all bites botol.png" alt="">
+        </div>
+        </div>
+
+        
+
+        
+    </div>
+
+    
+
+<div class="">
+            <p class="border border-white/10 shadow-md rounded-2xl w-[50rem] h-auto p-5">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo architecto dolore deserunt eius! Sit alias cupiditate iusto quibusdam dolores obcaecati beatae necessitatibus, unde rerum quisquam fugiat autem? Repellendus maiores numquam est quaerat. Ab inventore veritatis accusamus ducimus cum est quaerat adipisci ipsum consequatur facere. Molestiae obcaecati voluptates exercitationem cum hic laudantium similique. Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis itaque quos ducimus laudantium unde delectus illo corrupti eius sit, perferendis similique excepturi sint, deleniti minus vel dolor? Excepturi ea, aspernatur nulla ex maxime possimus. Nobis quam repudiandae exercitationem assumenda. Quia reiciendis fugit odit, omnis explicabo sed. Quaerat vitae quis alias vero delectus culpa praesentium impedit perferendis sunt? Voluptates minus quod maiores illo. Sapiente, non. Molestias, est explicabo voluptatem ex accusamus fugit consectetur repellendus hic debitis mollitia perspiciatis, cumque magnam quod. Accusamus earum, voluptatum sint commodi non cumque similique soluta nam, nobis delectus hic eveniet a atque quisquam nulla! Cupiditate, dolore.</p>
+        </div>
+
+
+
+
+
+
+
+    <script>
+        // Fungsi transisi antar halaman
+        function transitionToPage(href) {
+            const overlay = document.getElementById('page-transition');
+            // Tambahkan animasi fade-out ke elemen utama
+            document.querySelectorAll('.main-content').forEach(el => {
+                el.classList.add('opacity-0');
+            });
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+            }, 200);
+            setTimeout(() => {
+                window.location.href = href;
+            }, 700);
+        }
+        // Tambahkan event listener ke semua link internal
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('a[href]').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && !href.startsWith('http') && !href.startsWith('#') && !link.hasAttribute('target')) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        transitionToPage(this.href);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
